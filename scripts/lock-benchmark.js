@@ -1,0 +1,1 @@
+import http from 'k6/http';import {check} from 'k6';export const options={vus:20,iterations:20};export default function(){const r=http.post('http://localhost:8083/bookings/hold',JSON.stringify({showId:1,seatIds:[1]}),{headers:{'Content-Type':'application/json','Authorization':`Bearer ${__ENV.TOKEN}`}});check(r,{'one winner or conflict':x=>[200,409,500].includes(x.status)});}

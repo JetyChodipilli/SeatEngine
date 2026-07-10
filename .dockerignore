@@ -1,0 +1,8 @@
+.git
+.github
+.idea
+**/target
+frontend/node_modules
+frontend/dist
+*.zip
+*.log

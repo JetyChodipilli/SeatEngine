@@ -1,0 +1,1 @@
+package com.seatsure.auth;import jakarta.persistence.*;import java.time.Instant;@Entity@Table(name="users")class User{@Id@GeneratedValue(strategy=GenerationType.IDENTITY)Long id;String name;@Column(unique=true)String email;String passwordHash;@Enumerated(EnumType.STRING)Role role;Instant createdAt=Instant.now();enum Role{USER,ADMIN}}

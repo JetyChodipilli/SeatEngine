@@ -1,0 +1,1 @@
+package com.seatsure.auth;import jakarta.persistence.*;import java.time.Instant;@Entity class RefreshToken{@Id@GeneratedValue(strategy=GenerationType.IDENTITY)Long id;Long userId;@Column(unique=true,length=64)String tokenHash;Instant expiresAt;boolean revoked;}

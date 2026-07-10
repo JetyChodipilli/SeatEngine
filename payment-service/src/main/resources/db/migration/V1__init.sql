@@ -1,0 +1,1 @@
+CREATE TABLE payment(id BIGINT AUTO_INCREMENT PRIMARY KEY,booking_id BIGINT,amount DECIMAL(10,2),status VARCHAR(20),idempotency_key VARCHAR(255) UNIQUE,provider VARCHAR(50),transaction_ref VARCHAR(255),created_at TIMESTAMP);

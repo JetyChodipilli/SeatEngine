@@ -1,0 +1,3 @@
+package com.seatsure.common;
+import jakarta.servlet.*;import jakarta.servlet.http.*;import java.io.IOException;import java.util.UUID;import org.slf4j.MDC;import org.springframework.web.filter.OncePerRequestFilter;
+public class CorrelationIdFilter extends OncePerRequestFilter {public static final String HEADER="X-Correlation-Id";protected void doFilterInternal(HttpServletRequest r,HttpServletResponse s,FilterChain c)throws ServletException,IOException{String id=r.getHeader(HEADER);if(id==null||id.isBlank())id=UUID.randomUUID().toString();MDC.put("traceId",id);s.setHeader(HEADER,id);try{c.doFilter(r,s);}finally{MDC.remove("traceId");}}}

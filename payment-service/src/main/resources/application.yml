@@ -1,0 +1,15 @@
+server: { port: 8084 }
+spring:
+  datasource: { url: "jdbc:mysql://${DB_HOST:localhost}:3306/payment_db", username: "${DB_USER:seatsure}", password: "${DB_PASSWORD:seatsure}" }
+  jpa.hibernate.ddl-auto: validate
+  flyway.baseline-on-migrate: true
+  kafka.bootstrap-servers: "${KAFKA_BOOTSTRAP:localhost:9092}"
+resilience4j:
+  circuitbreaker.instances.paymentGateway: { failure-rate-threshold: 50, wait-duration-in-open-state: 10s, sliding-window-size: 20 }
+  retry.instances.paymentGateway: { max-attempts: 3, wait-duration: 200ms }
+  bulkhead.instances.paymentGateway: { max-concurrent-calls: 10 }
+management:
+  endpoints.web.exposure.include: health,metrics,prometheus
+  endpoint.health.probes.enabled: true
+  tracing.sampling.probability: 1.0
+  zipkin.tracing.endpoint: "${ZIPKIN_ENDPOINT:http://localhost:9411/api/v2/spans}"

@@ -1,0 +1,1 @@
+package com.seatsure.gateway;import static org.junit.jupiter.api.Assertions.*;import org.junit.jupiter.api.Test;class GatewayApplicationTest{@Test void applicationCanBeConstructed(){assertNotNull(new GatewayApplication());}}
